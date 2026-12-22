@@ -1,0 +1,20 @@
+workbook = "data.xlsx"
+
+[[figure]]
+name = "revenue"
+cell = "Summary!B2"
+file = "report.docx"
+text = "Revenue reached {},"
+
+[[figure]]
+name = "growth"
+cell = "Summary!B3"
+file = "report.docx"
+text = "up {} on last quarter"
+
+[[figure]]
+name = "orders"
+cell = "Summary!B4"
+file = "deck.pptx"
+row = "Orders"
+column = "This quarter"

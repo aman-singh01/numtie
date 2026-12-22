@@ -1,0 +1,19 @@
+name: numtie
+description: Fail the build when a number in a Word or PowerPoint file no longer matches the spreadsheet.
+inputs:
+  config:
+    description: Path to the numtie config file
+    default: numtie.toml
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.13"
+    - shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        CONFIG: ${{ inputs.config }}
+      run: |
+        pip install --quiet "$ACTION_PATH"
+        numtie "$CONFIG"
